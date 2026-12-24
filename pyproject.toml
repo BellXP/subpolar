@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subpolar"
+version = "1.0.0"
+description = "SubPolar: Subspace Polar Optimization for Memory-Efficient Full-Parameter LLM Pretraining and Post-Training"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+sft = ["transformers>=4.45", "peft>=0.13", "datasets>=2.18"]
+eval = ["vllm>=0.6", "lm-eval>=0.4", "scipy>=1.11", "huggingface_hub>=0.24"]
+
+[tool.setuptools.packages.find]
+include = ["subpolar*"]

@@ -1,0 +1,52 @@
+"""SubPolar: Zero-cuSOLVER BF16-State Low-Rank Subspace Polar Optimizer."""
+
+__version__ = "1.0.0"
+
+from subpolar.optim import (
+    ADAM_BETAS,
+    ADAM_EPS,
+    BF16SRAdamW,
+    FactoredBF16SRAdafactor,
+    LayerwiseStepController,
+    MultiOpt,
+    SubPolar,
+    adamw_step,
+    aux_vocab_1d_params,
+    build_subpolar_optimizer,
+    chunked_lm_head_ce,
+    forward_causal_lm_chunked_ce,
+    fp32_wd_sr_update_,
+    hidden_2d_modules,
+    norm_1d_params,
+    partition_model_params,
+    resolve_rank,
+    soft_spectral_whiten,
+    stochastic_round_fp32_to_bf16_,
+    summarize_state_bytes,
+    vocab_2d_params,
+)
+
+__all__ = [
+    "__version__",
+    "SubPolar",
+    "LayerwiseStepController",
+    "MultiOpt",
+    "build_subpolar_optimizer",
+    "chunked_lm_head_ce",
+    "forward_causal_lm_chunked_ce",
+    "partition_model_params",
+    "summarize_state_bytes",
+    "hidden_2d_modules",
+    "vocab_2d_params",
+    "aux_vocab_1d_params",
+    "norm_1d_params",
+    "resolve_rank",
+    "ADAM_BETAS",
+    "ADAM_EPS",
+    "soft_spectral_whiten",
+    "BF16SRAdamW",
+    "FactoredBF16SRAdafactor",
+    "fp32_wd_sr_update_",
+    "stochastic_round_fp32_to_bf16_",
+    "adamw_step",
+]
