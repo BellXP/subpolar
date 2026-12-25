@@ -1,6 +1,6 @@
 # SubPolar: Subspace Polar Optimization for Memory-Efficient Full-Parameter LLM Pretraining and Post-Training
 
-[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](docs/assets/SubPolar_preprint.pdf)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](https://github.com/BellXP/subpolar/releases/download/v1.0/SubPolar_preprint.pdf)
 [![HF Collection](https://img.shields.io/badge/HF%20Collection-SubPolar-ffcc00.svg)](https://huggingface.co/collections/BellXP/subpolar-6b2bb6cbe50f7c173a4e6f15)
 [![Pretrain Checkpoints](https://img.shields.io/badge/HF%20Models-Pretrain%2037-2b7a78.svg)](https://huggingface.co/BellXP/SubPolar-Pretrain-Checkpoints)
 [![SFT Checkpoints](https://img.shields.io/badge/HF%20Models-SFT%2021-2b7a78.svg)](https://huggingface.co/BellXP/SubPolar-SFT-Checkpoints)
