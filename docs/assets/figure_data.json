@@ -1,0 +1,2718 @@
+{
+  "schema_version": "1.0",
+  "source": "paper/data.json",
+  "fig1_overview": {
+    "k": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "hidden_dims": {
+      "150m": 768,
+      "400m": 1024,
+      "1p3b": 2048,
+      "4b": 2560,
+      "8b": 4096
+    },
+    "k_over_d_pct": {
+      "4b": [
+        0.03906,
+        0.07812,
+        0.15625,
+        0.3125,
+        0.625,
+        1.25,
+        2.5,
+        5.0,
+        10.0
+      ],
+      "150m": [
+        0.13021,
+        0.26042,
+        0.52083,
+        1.04167,
+        2.08333,
+        4.16667,
+        8.33333,
+        16.66667,
+        33.33333
+      ],
+      "400m": [
+        0.09766,
+        0.19531,
+        0.39062,
+        0.78125,
+        1.5625,
+        3.125,
+        6.25,
+        12.5,
+        25.0
+      ],
+      "1p3b": [
+        0.04883,
+        0.09766,
+        0.19531,
+        0.39062,
+        0.78125,
+        1.5625,
+        3.125,
+        6.25,
+        12.5
+      ]
+    },
+    "curves_pct": {
+      "rlvr_4b_step300": [
+        49.4525,
+        58.0027,
+        64.6694,
+        70.8189,
+        76.7291,
+        82.4432,
+        87.8816,
+        92.6743,
+        96.4061
+      ],
+      "sft_4b_step1k": [
+        36.0743,
+        43.3224,
+        49.8847,
+        56.7778,
+        63.8894,
+        71.2453,
+        78.7138,
+        85.9333,
+        92.1711
+      ],
+      "steady_150m_6k": {
+        "arms": [
+          "adamw_fp32@6000",
+          "subpolar_r384_adafvoc@6000",
+          "subpolar_r384_adafvoc_lr6e3@6000"
+        ],
+        "mean": [
+          26.4864,
+          30.9098,
+          35.7244,
+          41.6364,
+          49.0592,
+          58.3954,
+          69.5254,
+          81.3366,
+          91.8291
+        ],
+        "min": [
+          16.6783,
+          20.6826,
+          25.5296,
+          31.8682,
+          40.4132,
+          51.6882,
+          65.2645,
+          79.3489,
+          91.2879
+        ],
+        "max": [
+          32.9036,
+          37.533,
+          42.3975,
+          47.9123,
+          54.517,
+          62.6141,
+          72.2428,
+          82.6975,
+          92.3066
+        ]
+      },
+      "steady_400m_16k": {
+        "arms": [
+          "fw_adamw_fp32@16000",
+          "fw_subpolar_r512_adafvoc@16000",
+          "fw_muon_bf16@16000"
+        ],
+        "mean": [
+          25.1864,
+          30.6019,
+          35.2067,
+          40.8276,
+          47.8404,
+          56.3967,
+          66.6295,
+          77.931,
+          88.5406
+        ],
+        "min": [
+          15.2932,
+          19.0371,
+          23.2585,
+          28.9157,
+          36.5498,
+          46.5276,
+          59.0228,
+          73.1254,
+          86.3063
+        ],
+        "max": [
+          30.4638,
+          37.9707,
+          43.124,
+          49.1217,
+          56.0719,
+          63.8804,
+          72.5144,
+          81.697,
+          90.3013
+        ]
+      },
+      "steady_1p3b_40k": {
+        "arms": [
+          "adamw_fp32@40000",
+          "subpolar_r1024_adafvoc@40000",
+          "muon_8bit_fp8@40000"
+        ],
+        "mean": [
+          21.9485,
+          26.2029,
+          30.0162,
+          34.7784,
+          40.5955,
+          47.6977,
+          56.4065,
+          66.7185,
+          77.8436
+        ],
+        "min": [
+          10.7112,
+          13.8414,
+          17.2965,
+          21.9171,
+          28.2041,
+          36.6345,
+          47.4902,
+          60.495,
+          74.1674
+        ],
+        "max": [
+          29.4267,
+          33.4872,
+          37.0932,
+          41.6181,
+          46.8923,
+          53.3555,
+          61.1415,
+          70.1863,
+          79.966
+        ]
+      }
+    },
+    "guide_k_over_d_pct": [
+      0.3125,
+      2.5,
+      25.0
+    ]
+  },
+  "fig2_pretrain_dynamics": {
+    "panel_a_pareto_150m": [
+      {
+        "key": "muon_bf16",
+        "hid_2d_mib": 144.0,
+        "val_loss_mean": 3.045781,
+        "val_loss_sd": 0.000674
+      },
+      {
+        "key": "subpolar_r384_lr6e3",
+        "hid_2d_mib": 113.3613,
+        "val_loss_mean": 3.088892,
+        "val_loss_sd": 0.002326
+      },
+      {
+        "key": "adamw_8bit",
+        "hid_2d_mib": 146.25,
+        "val_loss_mean": 3.092757,
+        "val_loss_sd": 0.001219
+      },
+      {
+        "key": "adamw_adafvoc_beta095",
+        "hid_2d_mib": 576.0,
+        "val_loss_mean": 3.091748,
+        "val_loss_sd": 0.00059
+      },
+      {
+        "key": "adamw_fp32",
+        "hid_2d_mib": 576.0,
+        "val_loss_mean": 3.109323,
+        "val_loss_sd": 0.002334
+      },
+      {
+        "key": "subpolar_r192_pure",
+        "hid_2d_mib": 59.6865,
+        "val_loss_mean": 3.203853,
+        "val_loss_sd": 0.000608
+      },
+      {
+        "key": "fira_r192",
+        "hid_2d_mib": 200.25,
+        "val_loss_mean": 3.185335,
+        "val_loss_sd": 0.002227
+      },
+      {
+        "key": "apollo_r192_lr3e3",
+        "hid_2d_mib": 200.2503,
+        "val_loss_mean": 3.304304,
+        "val_loss_sd": 0.002555
+      },
+      {
+        "key": "galore2_r192",
+        "hid_2d_mib": 200.25,
+        "val_loss_mean": 3.302792,
+        "val_loss_sd": 0.014148
+      }
+    ],
+    "panel_a_delta_vs_fira": {
+      "nats": 0.096443,
+      "over_subpolar_r384_sd": 41.46
+    },
+    "panel_b_crossover": {
+      "150m_vs_adamw_fp32_3seed": [
+        {
+          "step": 1000,
+          "tokens_b": 0.5243,
+          "delta_mean": -0.082367,
+          "delta_sd": 0.013299
+        },
+        {
+          "step": 2000,
+          "tokens_b": 1.0486,
+          "delta_mean": -0.044555,
+          "delta_sd": 0.004443
+        },
+        {
+          "step": 3000,
+          "tokens_b": 1.5729,
+          "delta_mean": -0.037606,
+          "delta_sd": 0.004744
+        },
+        {
+          "step": 4000,
+          "tokens_b": 2.0972,
+          "delta_mean": -0.029513,
+          "delta_sd": 0.00317
+        },
+        {
+          "step": 5000,
+          "tokens_b": 2.6214,
+          "delta_mean": -0.016941,
+          "delta_sd": 0.003082
+        },
+        {
+          "step": 6000,
+          "tokens_b": 3.1457,
+          "delta_mean": -0.008648,
+          "delta_sd": 0.003343
+        }
+      ],
+      "150m_vs_adamw8bit_3seed": [
+        {
+          "step": 1000,
+          "tokens_b": 0.5243,
+          "delta_mean": -0.053956,
+          "delta_sd": 0.008224
+        },
+        {
+          "step": 2000,
+          "tokens_b": 1.0486,
+          "delta_mean": -0.010122,
+          "delta_sd": 0.00126
+        },
+        {
+          "step": 3000,
+          "tokens_b": 1.5729,
+          "delta_mean": -0.003098,
+          "delta_sd": 0.00241
+        },
+        {
+          "step": 4000,
+          "tokens_b": 2.0972,
+          "delta_mean": 0.001019,
+          "delta_sd": 0.001607
+        },
+        {
+          "step": 5000,
+          "tokens_b": 2.6214,
+          "delta_mean": 0.005738,
+          "delta_sd": 0.001279
+        },
+        {
+          "step": 6000,
+          "tokens_b": 3.1457,
+          "delta_mean": 0.007918,
+          "delta_sd": 0.001265
+        }
+      ],
+      "150m_lr6e3_vs_adamw8bit_3seed": [
+        {
+          "step": 1000,
+          "tokens_b": 0.5243,
+          "delta_mean": -0.060232,
+          "delta_sd": 0.009295
+        },
+        {
+          "step": 2000,
+          "tokens_b": 1.0486,
+          "delta_mean": -0.006595,
+          "delta_sd": 0.001892
+        },
+        {
+          "step": 3000,
+          "tokens_b": 1.5729,
+          "delta_mean": 0.003871,
+          "delta_sd": 0.002202
+        },
+        {
+          "step": 4000,
+          "tokens_b": 2.0972,
+          "delta_mean": 0.003372,
+          "delta_sd": 0.002337
+        },
+        {
+          "step": 5000,
+          "tokens_b": 2.6214,
+          "delta_mean": -0.000188,
+          "delta_sd": 0.001984
+        },
+        {
+          "step": 6000,
+          "tokens_b": 3.1457,
+          "delta_mean": -0.003865,
+          "delta_sd": 0.001881
+        }
+      ],
+      "400m_vs_adamw_fp32": [
+        {
+          "step": 2000,
+          "tokens_b": 1.0486,
+          "delta": -0.010603
+        },
+        {
+          "step": 4000,
+          "tokens_b": 2.0972,
+          "delta": -0.011002
+        },
+        {
+          "step": 6000,
+          "tokens_b": 3.1457,
+          "delta": -0.007909
+        },
+        {
+          "step": 8000,
+          "tokens_b": 4.1943,
+          "delta": -0.001276
+        },
+        {
+          "step": 10000,
+          "tokens_b": 5.2429,
+          "delta": 0.004555
+        },
+        {
+          "step": 12000,
+          "tokens_b": 6.2915,
+          "delta": 0.011727
+        },
+        {
+          "step": 14000,
+          "tokens_b": 7.34,
+          "delta": 0.018501
+        },
+        {
+          "step": 16000,
+          "tokens_b": 8.3886,
+          "delta": 0.021837
+        }
+      ],
+      "400m_vs_adamw_8bit": [
+        {
+          "step": 2000,
+          "tokens_b": 1.0486,
+          "delta": 0.004558
+        },
+        {
+          "step": 4000,
+          "tokens_b": 2.0972,
+          "delta": 0.019633
+        },
+        {
+          "step": 6000,
+          "tokens_b": 3.1457,
+          "delta": 0.021334
+        },
+        {
+          "step": 8000,
+          "tokens_b": 4.1943,
+          "delta": 0.021369
+        },
+        {
+          "step": 10000,
+          "tokens_b": 5.2429,
+          "delta": 0.019958
+        },
+        {
+          "step": 12000,
+          "tokens_b": 6.2915,
+          "delta": 0.021162
+        },
+        {
+          "step": 14000,
+          "tokens_b": 7.34,
+          "delta": 0.022803
+        },
+        {
+          "step": 16000,
+          "tokens_b": 8.3886,
+          "delta": 0.023074
+        }
+      ],
+      "1p3b_vs_adamw_fp32": [
+        {
+          "step": 5000,
+          "tokens_b": 2.6214,
+          "delta": -0.030126
+        },
+        {
+          "step": 10000,
+          "tokens_b": 5.2429,
+          "delta": -0.008213
+        },
+        {
+          "step": 15000,
+          "tokens_b": 7.8643,
+          "delta": 0.006215
+        },
+        {
+          "step": 20000,
+          "tokens_b": 10.4858,
+          "delta": 0.011717
+        },
+        {
+          "step": 25000,
+          "tokens_b": 13.1072,
+          "delta": 0.014724
+        },
+        {
+          "step": 30000,
+          "tokens_b": 15.7286,
+          "delta": 0.01799
+        },
+        {
+          "step": 35000,
+          "tokens_b": 18.3501,
+          "delta": 0.019478
+        },
+        {
+          "step": 40000,
+          "tokens_b": 20.9715,
+          "delta": 0.02007
+        }
+      ],
+      "1p3b_vs_adamw_8bit": [
+        {
+          "step": 5000,
+          "tokens_b": 2.6214,
+          "delta": 0.006312
+        },
+        {
+          "step": 10000,
+          "tokens_b": 5.2429,
+          "delta": 0.011179
+        },
+        {
+          "step": 15000,
+          "tokens_b": 7.8643,
+          "delta": 0.011222
+        },
+        {
+          "step": 20000,
+          "tokens_b": 10.4858,
+          "delta": 0.011983
+        },
+        {
+          "step": 25000,
+          "tokens_b": 13.1072,
+          "delta": 0.011879
+        },
+        {
+          "step": 30000,
+          "tokens_b": 15.7286,
+          "delta": 0.01297
+        },
+        {
+          "step": 35000,
+          "tokens_b": 18.3501,
+          "delta": 0.01382
+        },
+        {
+          "step": 40000,
+          "tokens_b": 20.9715,
+          "delta": 0.013671
+        }
+      ]
+    },
+    "panel_b_plateau_range_nats": [
+      0.013671,
+      0.023074
+    ],
+    "panel_c_traj_150m": {
+      "d_min_mean": 621.7143,
+      "r384_steps": [
+        10,
+        25,
+        50,
+        100,
+        200,
+        500,
+        1000,
+        2000,
+        4000,
+        6000
+      ],
+      "r384_active_modes": [
+        22.6667,
+        375.381,
+        530.0,
+        598.381,
+        615.6667,
+        620.1905,
+        620.7143,
+        621.2381,
+        621.0,
+        621.0476
+      ],
+      "r64_steps": [
+        10,
+        25,
+        50,
+        100,
+        200,
+        500,
+        1000,
+        2000,
+        4000,
+        6000
+      ],
+      "r64_active_modes": [
+        2.381,
+        103.0952,
+        375.1429,
+        548.2381,
+        584.4762,
+        605.619,
+        613.3333,
+        615.9524,
+        616.2857,
+        616.3333
+      ],
+      "r64_1k_pct": 98.652
+    }
+  },
+  "fig3_sft_regularization": {
+    "panel_a_bars": [
+      {
+        "key": "lora_r64",
+        "label": "LoRA (r=64)",
+        "r_sig_115_4b": 64.0,
+        "r_sig_115_8b": 64.0
+      },
+      {
+        "key": "subpolar_r8",
+        "label": "SubPolar (r=8)",
+        "r_sig_115_4b": 196.0952,
+        "r_sig_115_8b": 270.381
+      },
+      {
+        "key": "subpolar_r64",
+        "label": "SubPolar (r=64)",
+        "r_sig_115_4b": 214.5238,
+        "r_sig_115_8b": 281.5714
+      },
+      {
+        "key": "adamw",
+        "label": "AdamW (Full)",
+        "r_sig_115_4b": 129.0476,
+        "r_sig_115_8b": 167.0476
+      },
+      {
+        "key": "muon_bf16",
+        "label": "Muon (Full, 8B)",
+        "r_sig_115_4b": null,
+        "r_sig_115_8b": 165.0476
+      }
+    ],
+    "panel_b_nll": {
+      "4b": {
+        "base_nll": 0.802924,
+        "curves": {
+          "muon_bf16": [
+            {
+              "step": 200,
+              "math_nll": 0.525093
+            },
+            {
+              "step": 400,
+              "math_nll": 0.565504
+            },
+            {
+              "step": 600,
+              "math_nll": 0.687144
+            },
+            {
+              "step": 800,
+              "math_nll": 0.779902
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.879242
+            }
+          ],
+          "lora_r256_lr2e4": [
+            {
+              "step": 200,
+              "math_nll": 0.538561
+            },
+            {
+              "step": 400,
+              "math_nll": 0.568473
+            },
+            {
+              "step": 600,
+              "math_nll": 0.677306
+            },
+            {
+              "step": 800,
+              "math_nll": 0.736888
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.85526
+            }
+          ],
+          "adamw_8bit": [
+            {
+              "step": 200,
+              "math_nll": 0.524328
+            },
+            {
+              "step": 400,
+              "math_nll": 0.557438
+            },
+            {
+              "step": 600,
+              "math_nll": 0.653482
+            },
+            {
+              "step": 800,
+              "math_nll": 0.709916
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.81173
+            }
+          ],
+          "adamw_full": [
+            {
+              "step": 200,
+              "math_nll": 0.521634
+            },
+            {
+              "step": 400,
+              "math_nll": 0.547345
+            },
+            {
+              "step": 600,
+              "math_nll": 0.648322
+            },
+            {
+              "step": 800,
+              "math_nll": 0.697595
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.789767
+            }
+          ],
+          "lora_r64_lr2e4": [
+            {
+              "step": 200,
+              "math_nll": 0.542034
+            },
+            {
+              "step": 400,
+              "math_nll": 0.537887
+            },
+            {
+              "step": 600,
+              "math_nll": 0.594608
+            },
+            {
+              "step": 800,
+              "math_nll": 0.645269
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.730699
+            }
+          ],
+          "apollo_r64": [
+            {
+              "step": 200,
+              "math_nll": 0.528847
+            },
+            {
+              "step": 400,
+              "math_nll": 0.519154
+            },
+            {
+              "step": 600,
+              "math_nll": 0.534498
+            },
+            {
+              "step": 800,
+              "math_nll": 0.54266
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.552209
+            }
+          ],
+          "subpolar_r8_voc16_lw2": [
+            {
+              "step": 200,
+              "math_nll": 0.544079
+            },
+            {
+              "step": 400,
+              "math_nll": 0.532516
+            },
+            {
+              "step": 600,
+              "math_nll": 0.528099
+            },
+            {
+              "step": 800,
+              "math_nll": 0.525474
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.525061
+            }
+          ],
+          "subpolar_r64_voc64_lw2": [
+            {
+              "step": 200,
+              "math_nll": 0.525429
+            },
+            {
+              "step": 400,
+              "math_nll": 0.51765
+            },
+            {
+              "step": 600,
+              "math_nll": 0.52382
+            },
+            {
+              "step": 800,
+              "math_nll": 0.526793
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.532099
+            }
+          ]
+        }
+      },
+      "8b": {
+        "base_nll": 0.769478,
+        "curves": {
+          "muon_bf16": [
+            {
+              "step": 200,
+              "math_nll": 0.490636
+            },
+            {
+              "step": 400,
+              "math_nll": 0.536936
+            },
+            {
+              "step": 600,
+              "math_nll": 0.6341
+            },
+            {
+              "step": 800,
+              "math_nll": 0.700709
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.788616
+            }
+          ],
+          "lora_r256_lr2e4": [
+            {
+              "step": 200,
+              "math_nll": 0.504531
+            },
+            {
+              "step": 400,
+              "math_nll": 0.520348
+            },
+            {
+              "step": 600,
+              "math_nll": 0.616551
+            },
+            {
+              "step": 800,
+              "math_nll": 0.669636
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.772248
+            }
+          ],
+          "adamw_8bit": [
+            {
+              "step": 200,
+              "math_nll": 0.4907
+            },
+            {
+              "step": 400,
+              "math_nll": 0.523813
+            },
+            {
+              "step": 600,
+              "math_nll": 0.600506
+            },
+            {
+              "step": 800,
+              "math_nll": 0.656068
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.722376
+            }
+          ],
+          "adamw_full": [
+            {
+              "step": 200,
+              "math_nll": 0.486989
+            },
+            {
+              "step": 400,
+              "math_nll": 0.511104
+            },
+            {
+              "step": 600,
+              "math_nll": 0.589733
+            },
+            {
+              "step": 800,
+              "math_nll": 0.638577
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.707371
+            }
+          ],
+          "lora_r64_lr2e4": [
+            {
+              "step": 200,
+              "math_nll": 0.510643
+            },
+            {
+              "step": 400,
+              "math_nll": 0.501977
+            },
+            {
+              "step": 600,
+              "math_nll": 0.544981
+            },
+            {
+              "step": 800,
+              "math_nll": 0.590827
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.673659
+            }
+          ],
+          "apollo_r64": [
+            {
+              "step": 200,
+              "math_nll": 0.496154
+            },
+            {
+              "step": 400,
+              "math_nll": 0.485711
+            },
+            {
+              "step": 600,
+              "math_nll": 0.501488
+            },
+            {
+              "step": 800,
+              "math_nll": 0.509375
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.518688
+            }
+          ],
+          "subpolar_r8_voc16_lw2": [
+            {
+              "step": 200,
+              "math_nll": 0.510579
+            },
+            {
+              "step": 400,
+              "math_nll": 0.498353
+            },
+            {
+              "step": 600,
+              "math_nll": 0.494476
+            },
+            {
+              "step": 800,
+              "math_nll": 0.491491
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.49114
+            }
+          ],
+          "subpolar_r64_voc64_lw2": [
+            {
+              "step": 200,
+              "math_nll": 0.493136
+            },
+            {
+              "step": 400,
+              "math_nll": 0.482966
+            },
+            {
+              "step": 600,
+              "math_nll": 0.486642
+            },
+            {
+              "step": 800,
+              "math_nll": 0.48785
+            },
+            {
+              "step": 1000,
+              "math_nll": 0.491993
+            }
+          ]
+        }
+      }
+    }
+  },
+  "fig4_rlvr_entropy": {
+    "panel_a_trajectories": {
+      "8b_muon_3e6": {
+        "label": "8B Muon (3e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.30578,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 20,
+            "entropy": 0.25237,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 30,
+            "entropy": 0.17344,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 40,
+            "entropy": 0.14363,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 50,
+            "entropy": 0.13585,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 60,
+            "entropy": 0.12475,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 70,
+            "entropy": 0.12354,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 80,
+            "entropy": 0.12925,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 90,
+            "entropy": 0.17393,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 100,
+            "entropy": 0.23867,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 110,
+            "entropy": 0.29378,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 120,
+            "entropy": 0.42264,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 130,
+            "entropy": 1.10711,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 140,
+            "entropy": 2.84424,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 150,
+            "entropy": 4.45053,
+            "n_valid": 7,
+            "skips": 3
+          }
+        ],
+        "skip_tail_points": [
+          {
+            "step": 150,
+            "entropy": 4.45053,
+            "n_valid": 7,
+            "skips": 3
+          },
+          {
+            "step": 160,
+            "entropy": 3.98475,
+            "n_valid": 2,
+            "skips": 8
+          },
+          {
+            "step": 170,
+            "entropy": 4.1337,
+            "n_valid": 1,
+            "skips": 9
+          },
+          {
+            "step": 180,
+            "entropy": 4.0345,
+            "n_valid": 1,
+            "skips": 9
+          },
+          {
+            "step": 190,
+            "entropy": 3.68853,
+            "n_valid": 3,
+            "skips": 7
+          },
+          {
+            "step": 200,
+            "entropy": 3.64873,
+            "n_valid": 3,
+            "skips": 7
+          },
+          {
+            "step": 210,
+            "entropy": 3.184,
+            "n_valid": 1,
+            "skips": 9
+          },
+          {
+            "step": 220,
+            "entropy": 4.109,
+            "n_valid": 1,
+            "skips": 9
+          },
+          {
+            "step": 230,
+            "entropy": 3.7141,
+            "n_valid": 1,
+            "skips": 9
+          },
+          {
+            "step": 250,
+            "entropy": 3.34505,
+            "n_valid": 2,
+            "skips": 8
+          },
+          {
+            "step": 270,
+            "entropy": 3.743,
+            "n_valid": 3,
+            "skips": 7
+          },
+          {
+            "step": 280,
+            "entropy": 2.7132,
+            "n_valid": 1,
+            "skips": 9
+          },
+          {
+            "step": 300,
+            "entropy": 3.27025,
+            "n_valid": 2,
+            "skips": 8
+          }
+        ],
+        "diverged_skip_collapse": true,
+        "last_finite": {
+          "step": 298,
+          "entropy": 3.4739
+        },
+        "ceiling_cross_step": 141.19
+      },
+      "8b_adamw8bit_1e6": {
+        "label": "8B AdamW-8bit (1e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.30611,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 20,
+            "entropy": 0.2453,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 30,
+            "entropy": 0.19365,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 40,
+            "entropy": 0.16482,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 50,
+            "entropy": 0.15821,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 60,
+            "entropy": 0.1542,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 70,
+            "entropy": 0.12913,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 80,
+            "entropy": 0.12161,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 90,
+            "entropy": 0.13114,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 100,
+            "entropy": 0.13071,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 110,
+            "entropy": 0.14387,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 120,
+            "entropy": 0.13535,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 130,
+            "entropy": 0.14373,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 140,
+            "entropy": 0.1473,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 150,
+            "entropy": 0.16883,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 160,
+            "entropy": 0.19502,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 170,
+            "entropy": 0.27426,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 180,
+            "entropy": 0.32572,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 190,
+            "entropy": 0.28679,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 200,
+            "entropy": 0.20906,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 210,
+            "entropy": 0.23355,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 220,
+            "entropy": 0.26473,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 230,
+            "entropy": 0.39673,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 240,
+            "entropy": 0.49498,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 250,
+            "entropy": 0.59358,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 260,
+            "entropy": 0.87423,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 270,
+            "entropy": 1.25695,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 280,
+            "entropy": 2.60946,
+            "n_valid": 10,
+            "skips": 0
+          }
+        ],
+        "skip_tail_points": [
+          {
+            "step": 280,
+            "entropy": 2.60946,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 290,
+            "entropy": 3.8191,
+            "n_valid": 4,
+            "skips": 6
+          },
+          {
+            "step": 300,
+            "entropy": 4.8231,
+            "n_valid": 1,
+            "skips": 9
+          }
+        ],
+        "diverged_skip_collapse": true,
+        "last_finite": {
+          "step": 292,
+          "entropy": 4.8231
+        },
+        "ceiling_cross_step": 283.66
+      },
+      "8b_lora_r64_1e5": {
+        "label": "8B LoRA (r=64, 1e-5)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.3208,
+            "n_valid": 10
+          },
+          {
+            "step": 20,
+            "entropy": 0.31157,
+            "n_valid": 10
+          },
+          {
+            "step": 30,
+            "entropy": 0.30733,
+            "n_valid": 10
+          },
+          {
+            "step": 40,
+            "entropy": 0.28872,
+            "n_valid": 10
+          },
+          {
+            "step": 50,
+            "entropy": 0.28516,
+            "n_valid": 10
+          },
+          {
+            "step": 60,
+            "entropy": 0.27448,
+            "n_valid": 10
+          },
+          {
+            "step": 70,
+            "entropy": 0.25636,
+            "n_valid": 10
+          },
+          {
+            "step": 80,
+            "entropy": 0.22156,
+            "n_valid": 10
+          },
+          {
+            "step": 90,
+            "entropy": 0.23781,
+            "n_valid": 10
+          },
+          {
+            "step": 100,
+            "entropy": 0.22342,
+            "n_valid": 9
+          },
+          {
+            "step": 110,
+            "entropy": 0.22006,
+            "n_valid": 10
+          },
+          {
+            "step": 120,
+            "entropy": 0.19436,
+            "n_valid": 10
+          },
+          {
+            "step": 130,
+            "entropy": 0.20597,
+            "n_valid": 10
+          },
+          {
+            "step": 140,
+            "entropy": 0.1902,
+            "n_valid": 10
+          },
+          {
+            "step": 150,
+            "entropy": 0.20615,
+            "n_valid": 10
+          },
+          {
+            "step": 160,
+            "entropy": 0.22723,
+            "n_valid": 10
+          },
+          {
+            "step": 170,
+            "entropy": 0.21157,
+            "n_valid": 10
+          },
+          {
+            "step": 180,
+            "entropy": 0.22598,
+            "n_valid": 10
+          },
+          {
+            "step": 190,
+            "entropy": 0.23618,
+            "n_valid": 10
+          },
+          {
+            "step": 200,
+            "entropy": 0.20399,
+            "n_valid": 10
+          },
+          {
+            "step": 210,
+            "entropy": 0.23194,
+            "n_valid": 10
+          },
+          {
+            "step": 220,
+            "entropy": 0.22115,
+            "n_valid": 10
+          },
+          {
+            "step": 230,
+            "entropy": 0.23129,
+            "n_valid": 10
+          },
+          {
+            "step": 240,
+            "entropy": 0.23877,
+            "n_valid": 10
+          },
+          {
+            "step": 250,
+            "entropy": 0.24496,
+            "n_valid": 10
+          },
+          {
+            "step": 260,
+            "entropy": 0.24016,
+            "n_valid": 10
+          },
+          {
+            "step": 270,
+            "entropy": 0.24343,
+            "n_valid": 10
+          },
+          {
+            "step": 280,
+            "entropy": 0.26537,
+            "n_valid": 10
+          },
+          {
+            "step": 290,
+            "entropy": 0.25541,
+            "n_valid": 10
+          },
+          {
+            "step": 300,
+            "entropy": 0.29229,
+            "n_valid": 10
+          }
+        ],
+        "skip_tail_points": [],
+        "diverged_skip_collapse": false,
+        "last_finite": {
+          "step": 300,
+          "entropy": 0.305
+        },
+        "ceiling_cross_step": null
+      },
+      "8b_subpolar_r8_3e6": {
+        "label": "8B SubPolar (r=8, 3e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.32203,
+            "n_valid": 10
+          },
+          {
+            "step": 20,
+            "entropy": 0.27811,
+            "n_valid": 10
+          },
+          {
+            "step": 30,
+            "entropy": 0.22498,
+            "n_valid": 10
+          },
+          {
+            "step": 40,
+            "entropy": 0.17768,
+            "n_valid": 10
+          },
+          {
+            "step": 50,
+            "entropy": 0.18005,
+            "n_valid": 10
+          },
+          {
+            "step": 60,
+            "entropy": 0.17045,
+            "n_valid": 10
+          },
+          {
+            "step": 70,
+            "entropy": 0.15921,
+            "n_valid": 10
+          },
+          {
+            "step": 80,
+            "entropy": 0.13318,
+            "n_valid": 10
+          },
+          {
+            "step": 90,
+            "entropy": 0.15682,
+            "n_valid": 10
+          },
+          {
+            "step": 100,
+            "entropy": 0.14124,
+            "n_valid": 10
+          },
+          {
+            "step": 110,
+            "entropy": 0.16117,
+            "n_valid": 10
+          },
+          {
+            "step": 120,
+            "entropy": 0.13957,
+            "n_valid": 10
+          },
+          {
+            "step": 130,
+            "entropy": 0.148,
+            "n_valid": 10
+          },
+          {
+            "step": 140,
+            "entropy": 0.13438,
+            "n_valid": 10
+          },
+          {
+            "step": 150,
+            "entropy": 0.1644,
+            "n_valid": 10
+          },
+          {
+            "step": 160,
+            "entropy": 0.17428,
+            "n_valid": 10
+          },
+          {
+            "step": 170,
+            "entropy": 0.19282,
+            "n_valid": 10
+          },
+          {
+            "step": 180,
+            "entropy": 0.16073,
+            "n_valid": 10
+          },
+          {
+            "step": 190,
+            "entropy": 0.22764,
+            "n_valid": 10
+          },
+          {
+            "step": 200,
+            "entropy": 0.19531,
+            "n_valid": 10
+          },
+          {
+            "step": 210,
+            "entropy": 0.33141,
+            "n_valid": 10
+          },
+          {
+            "step": 220,
+            "entropy": 0.39311,
+            "n_valid": 10
+          },
+          {
+            "step": 230,
+            "entropy": 0.4814,
+            "n_valid": 10
+          },
+          {
+            "step": 240,
+            "entropy": 0.47742,
+            "n_valid": 10
+          },
+          {
+            "step": 250,
+            "entropy": 0.49312,
+            "n_valid": 10
+          },
+          {
+            "step": 260,
+            "entropy": 0.62608,
+            "n_valid": 10
+          },
+          {
+            "step": 270,
+            "entropy": 0.66013,
+            "n_valid": 10
+          },
+          {
+            "step": 280,
+            "entropy": 0.75428,
+            "n_valid": 10
+          },
+          {
+            "step": 290,
+            "entropy": 0.91525,
+            "n_valid": 10
+          },
+          {
+            "step": 300,
+            "entropy": 0.8637,
+            "n_valid": 10
+          }
+        ],
+        "skip_tail_points": [],
+        "diverged_skip_collapse": false,
+        "last_finite": {
+          "step": 300,
+          "entropy": 0.5598
+        },
+        "ceiling_cross_step": null
+      },
+      "8b_subpolar_r64_3e6": {
+        "label": "8B SubPolar (r=64, 3e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.31645,
+            "n_valid": 10
+          },
+          {
+            "step": 20,
+            "entropy": 0.26878,
+            "n_valid": 10
+          },
+          {
+            "step": 30,
+            "entropy": 0.19695,
+            "n_valid": 10
+          },
+          {
+            "step": 40,
+            "entropy": 0.15865,
+            "n_valid": 10
+          },
+          {
+            "step": 50,
+            "entropy": 0.15124,
+            "n_valid": 10
+          },
+          {
+            "step": 60,
+            "entropy": 0.1465,
+            "n_valid": 10
+          },
+          {
+            "step": 70,
+            "entropy": 0.1453,
+            "n_valid": 10
+          },
+          {
+            "step": 80,
+            "entropy": 0.12388,
+            "n_valid": 10
+          },
+          {
+            "step": 90,
+            "entropy": 0.12212,
+            "n_valid": 10
+          },
+          {
+            "step": 100,
+            "entropy": 0.124,
+            "n_valid": 10
+          },
+          {
+            "step": 110,
+            "entropy": 0.13073,
+            "n_valid": 10
+          },
+          {
+            "step": 120,
+            "entropy": 0.12981,
+            "n_valid": 10
+          },
+          {
+            "step": 130,
+            "entropy": 0.13994,
+            "n_valid": 10
+          },
+          {
+            "step": 140,
+            "entropy": 0.15437,
+            "n_valid": 10
+          },
+          {
+            "step": 150,
+            "entropy": 0.15728,
+            "n_valid": 10
+          },
+          {
+            "step": 160,
+            "entropy": 0.14329,
+            "n_valid": 10
+          },
+          {
+            "step": 170,
+            "entropy": 0.13229,
+            "n_valid": 10
+          },
+          {
+            "step": 180,
+            "entropy": 0.1172,
+            "n_valid": 10
+          },
+          {
+            "step": 190,
+            "entropy": 0.13861,
+            "n_valid": 10
+          },
+          {
+            "step": 200,
+            "entropy": 0.13546,
+            "n_valid": 10
+          },
+          {
+            "step": 210,
+            "entropy": 0.15228,
+            "n_valid": 10
+          },
+          {
+            "step": 220,
+            "entropy": 0.15174,
+            "n_valid": 10
+          },
+          {
+            "step": 230,
+            "entropy": 0.15552,
+            "n_valid": 10
+          },
+          {
+            "step": 240,
+            "entropy": 0.15963,
+            "n_valid": 10
+          },
+          {
+            "step": 250,
+            "entropy": 0.17015,
+            "n_valid": 10
+          },
+          {
+            "step": 260,
+            "entropy": 0.1735,
+            "n_valid": 10
+          },
+          {
+            "step": 270,
+            "entropy": 0.1686,
+            "n_valid": 10
+          },
+          {
+            "step": 280,
+            "entropy": 0.19571,
+            "n_valid": 10
+          },
+          {
+            "step": 290,
+            "entropy": 0.19235,
+            "n_valid": 10
+          },
+          {
+            "step": 300,
+            "entropy": 0.22342,
+            "n_valid": 10
+          }
+        ],
+        "skip_tail_points": [],
+        "diverged_skip_collapse": false,
+        "last_finite": {
+          "step": 300,
+          "entropy": 0.153
+        },
+        "ceiling_cross_step": null
+      },
+      "4b_r1zero_subpolar_r8_1e6": {
+        "label": "4B R1-Zero SubPolar (r=8, 1e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.27031,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 20,
+            "entropy": 0.26537,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 30,
+            "entropy": 0.26867,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 40,
+            "entropy": 0.25092,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 50,
+            "entropy": 0.2469,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 60,
+            "entropy": 0.21279,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 70,
+            "entropy": 0.20425,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 80,
+            "entropy": 0.17081,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 90,
+            "entropy": 0.18332,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 100,
+            "entropy": 0.18248,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 110,
+            "entropy": 0.17642,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 120,
+            "entropy": 0.16977,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 130,
+            "entropy": 0.172,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 140,
+            "entropy": 0.16492,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 150,
+            "entropy": 0.17845,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 160,
+            "entropy": 0.18367,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 170,
+            "entropy": 0.17178,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 180,
+            "entropy": 0.16623,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 190,
+            "entropy": 0.17248,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 200,
+            "entropy": 0.15409,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 210,
+            "entropy": 0.16378,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 220,
+            "entropy": 0.16727,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 230,
+            "entropy": 0.16964,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 240,
+            "entropy": 0.18376,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 250,
+            "entropy": 0.1692,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 260,
+            "entropy": 0.16559,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 270,
+            "entropy": 0.17867,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 280,
+            "entropy": 0.17786,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 290,
+            "entropy": 0.18444,
+            "n_valid": 10,
+            "skips": 0
+          },
+          {
+            "step": 300,
+            "entropy": 0.19003,
+            "n_valid": 10,
+            "skips": 0
+          }
+        ],
+        "skip_tail_points": [],
+        "diverged_skip_collapse": false,
+        "last_finite": {
+          "step": 300,
+          "entropy": 0.1608
+        },
+        "ceiling_cross_step": null
+      },
+      "4b_life_subpolar_r64_3e6": {
+        "label": "4B SFT→RL SubPolar (r=64, 3e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.35899,
+            "n_valid": 10
+          },
+          {
+            "step": 20,
+            "entropy": 0.34674,
+            "n_valid": 10
+          },
+          {
+            "step": 30,
+            "entropy": 0.31188,
+            "n_valid": 10
+          },
+          {
+            "step": 40,
+            "entropy": 0.25807,
+            "n_valid": 10
+          },
+          {
+            "step": 50,
+            "entropy": 0.26852,
+            "n_valid": 10
+          },
+          {
+            "step": 60,
+            "entropy": 0.30745,
+            "n_valid": 10
+          },
+          {
+            "step": 70,
+            "entropy": 0.33947,
+            "n_valid": 10
+          },
+          {
+            "step": 80,
+            "entropy": 0.36626,
+            "n_valid": 10
+          },
+          {
+            "step": 90,
+            "entropy": 0.41822,
+            "n_valid": 10
+          },
+          {
+            "step": 100,
+            "entropy": 0.48566,
+            "n_valid": 10
+          },
+          {
+            "step": 110,
+            "entropy": 0.5269,
+            "n_valid": 10
+          },
+          {
+            "step": 120,
+            "entropy": 0.49246,
+            "n_valid": 10
+          },
+          {
+            "step": 130,
+            "entropy": 0.5889,
+            "n_valid": 9
+          },
+          {
+            "step": 140,
+            "entropy": 0.59087,
+            "n_valid": 10
+          },
+          {
+            "step": 150,
+            "entropy": 0.79778,
+            "n_valid": 10
+          },
+          {
+            "step": 160,
+            "entropy": 0.81279,
+            "n_valid": 10
+          },
+          {
+            "step": 170,
+            "entropy": 0.88372,
+            "n_valid": 9
+          },
+          {
+            "step": 180,
+            "entropy": 1.10603,
+            "n_valid": 10
+          },
+          {
+            "step": 190,
+            "entropy": 0.98943,
+            "n_valid": 10
+          },
+          {
+            "step": 200,
+            "entropy": 1.18009,
+            "n_valid": 10
+          },
+          {
+            "step": 210,
+            "entropy": 1.44702,
+            "n_valid": 10
+          },
+          {
+            "step": 220,
+            "entropy": 1.69062,
+            "n_valid": 10
+          },
+          {
+            "step": 230,
+            "entropy": 1.82067,
+            "n_valid": 10
+          },
+          {
+            "step": 240,
+            "entropy": 1.84309,
+            "n_valid": 10
+          },
+          {
+            "step": 250,
+            "entropy": 2.11722,
+            "n_valid": 10
+          },
+          {
+            "step": 260,
+            "entropy": 2.24907,
+            "n_valid": 10
+          },
+          {
+            "step": 270,
+            "entropy": 2.26182,
+            "n_valid": 10
+          },
+          {
+            "step": 280,
+            "entropy": 2.67563,
+            "n_valid": 10
+          },
+          {
+            "step": 290,
+            "entropy": 2.94392,
+            "n_valid": 10
+          },
+          {
+            "step": 300,
+            "entropy": 3.05089,
+            "n_valid": 9
+          }
+        ],
+        "skip_tail_points": [],
+        "diverged_skip_collapse": false,
+        "last_finite": {
+          "step": 300,
+          "entropy": 3.2081
+        },
+        "ceiling_cross_step": 295.29
+      },
+      "4b_life_subpolar_r8_1e6": {
+        "label": "4B SFT→RL SubPolar (r=8, 1e-6)",
+        "points": [
+          {
+            "step": 10,
+            "entropy": 0.35166,
+            "n_valid": 10
+          },
+          {
+            "step": 20,
+            "entropy": 0.35232,
+            "n_valid": 10
+          },
+          {
+            "step": 30,
+            "entropy": 0.32143,
+            "n_valid": 10
+          },
+          {
+            "step": 40,
+            "entropy": 0.28123,
+            "n_valid": 10
+          },
+          {
+            "step": 50,
+            "entropy": 0.27003,
+            "n_valid": 10
+          },
+          {
+            "step": 60,
+            "entropy": 0.25204,
+            "n_valid": 10
+          },
+          {
+            "step": 70,
+            "entropy": 0.21753,
+            "n_valid": 10
+          },
+          {
+            "step": 80,
+            "entropy": 0.2137,
+            "n_valid": 10
+          },
+          {
+            "step": 90,
+            "entropy": 0.23119,
+            "n_valid": 10
+          },
+          {
+            "step": 100,
+            "entropy": 0.24804,
+            "n_valid": 9
+          },
+          {
+            "step": 110,
+            "entropy": 0.24628,
+            "n_valid": 10
+          },
+          {
+            "step": 120,
+            "entropy": 0.23009,
+            "n_valid": 10
+          },
+          {
+            "step": 130,
+            "entropy": 0.24123,
+            "n_valid": 10
+          },
+          {
+            "step": 140,
+            "entropy": 0.22073,
+            "n_valid": 10
+          },
+          {
+            "step": 150,
+            "entropy": 0.2455,
+            "n_valid": 10
+          },
+          {
+            "step": 160,
+            "entropy": 0.25365,
+            "n_valid": 10
+          },
+          {
+            "step": 170,
+            "entropy": 0.23234,
+            "n_valid": 10
+          },
+          {
+            "step": 180,
+            "entropy": 0.20315,
+            "n_valid": 10
+          },
+          {
+            "step": 190,
+            "entropy": 0.22834,
+            "n_valid": 10
+          },
+          {
+            "step": 200,
+            "entropy": 0.20386,
+            "n_valid": 10
+          },
+          {
+            "step": 210,
+            "entropy": 0.21179,
+            "n_valid": 10
+          },
+          {
+            "step": 220,
+            "entropy": 0.21615,
+            "n_valid": 10
+          },
+          {
+            "step": 230,
+            "entropy": 0.23511,
+            "n_valid": 10
+          },
+          {
+            "step": 240,
+            "entropy": 0.23483,
+            "n_valid": 10
+          },
+          {
+            "step": 250,
+            "entropy": 0.21983,
+            "n_valid": 10
+          },
+          {
+            "step": 260,
+            "entropy": 0.23078,
+            "n_valid": 10
+          },
+          {
+            "step": 270,
+            "entropy": 0.21749,
+            "n_valid": 10
+          },
+          {
+            "step": 280,
+            "entropy": 0.21437,
+            "n_valid": 10
+          },
+          {
+            "step": 290,
+            "entropy": 0.23748,
+            "n_valid": 10
+          },
+          {
+            "step": 300,
+            "entropy": 0.23295,
+            "n_valid": 10
+          }
+        ],
+        "skip_tail_points": [],
+        "diverged_skip_collapse": false,
+        "last_finite": {
+          "step": 300,
+          "entropy": 0.182
+        },
+        "ceiling_cross_step": null
+      }
+    },
+    "panel_b_bars": [
+      {
+        "group": "4b_r1z",
+        "key": "subpolar_r8_3e6",
+        "label": "SubPolar r=8 (3e-6)",
+        "t06_pct": 36.47,
+        "t10_pct": 7.79,
+        "h_term": 0.70247
+      },
+      {
+        "group": "4b_r1z",
+        "key": "subpolar_r8_1e6",
+        "label": "SubPolar r=8 (1e-6)",
+        "t06_pct": 35.93,
+        "t10_pct": 21.0,
+        "h_term": 0.19087
+      },
+      {
+        "group": "8b_r1z",
+        "key": "adamw8bit",
+        "label": "AdamW-8bit",
+        "t06_pct": 38.98,
+        "t10_pct": 7.37,
+        "h_term": 4.8231
+      },
+      {
+        "group": "8b_r1z",
+        "key": "muon",
+        "label": "Muon",
+        "t06_pct": 38.98,
+        "t10_pct": 10.14,
+        "h_term": 3.27025
+      },
+      {
+        "group": "8b_r1z",
+        "key": "muon_1e6",
+        "label": "Muon (1e-6)",
+        "t06_pct": 39.93,
+        "t10_pct": 22.42,
+        "h_term": 0.13012
+      },
+      {
+        "group": "8b_r1z",
+        "key": "lora_r64",
+        "label": "LoRA r=64",
+        "t06_pct": 40.4,
+        "t10_pct": 19.11,
+        "h_term": 0.29229
+      },
+      {
+        "group": "8b_r1z",
+        "key": "subpolar_r8",
+        "label": "SubPolar r=8",
+        "t06_pct": 40.03,
+        "t10_pct": 10.23,
+        "h_term": 0.8637
+      },
+      {
+        "group": "8b_r1z",
+        "key": "subpolar_r64",
+        "label": "SubPolar r=64",
+        "t06_pct": 40.78,
+        "t10_pct": 18.13,
+        "h_term": 0.22342
+      },
+      {
+        "group": "8b_r1z",
+        "key": "subpolar_r8_1e6",
+        "label": "SubPolar r=8 (1e-6)",
+        "t06_pct": 40.71,
+        "t10_pct": 25.36,
+        "h_term": 0.17989
+      },
+      {
+        "group": "4b_life",
+        "key": "subpolar_3e6",
+        "label": "SubPolar 3e-6",
+        "t06_pct": 32.71,
+        "t10_pct": 9.93,
+        "h_term": 3.050889
+      },
+      {
+        "group": "4b_life",
+        "key": "subpolar_r8_3e6",
+        "label": "SubPolar r64->8 3e-6",
+        "t06_pct": 28.51,
+        "t10_pct": 11.99,
+        "h_term": 1.93765
+      },
+      {
+        "group": "4b_life",
+        "key": "subpolar_r64_1e6",
+        "label": "SubPolar r64->64 1e-6",
+        "t06_pct": 33.53,
+        "t10_pct": 28.1,
+        "h_term": 0.31145
+      },
+      {
+        "group": "4b_life",
+        "key": "subpolar_r8_1e6",
+        "label": "SubPolar r64->r8",
+        "t06_pct": 34.02,
+        "t10_pct": 29.42,
+        "h_term": 0.23295
+      }
+    ]
+  },
+  "fig5_app_rlvr_scatter": {
+    "n_total": 33,
+    "spearman_all": {
+      "rho": -0.811732,
+      "p": 9.914001536000812e-09
+    },
+    "points": [
+      {
+        "h_term": 0.09475,
+        "macro_avg5_pct": 28.71,
+        "family": "adamw",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 0.13012,
+        "macro_avg5_pct": 22.42,
+        "family": "muon",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 0.17212,
+        "macro_avg5_pct": 22.86,
+        "family": "muon",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.17267,
+        "macro_avg5_pct": 21.46,
+        "family": "subpolar",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.17989,
+        "macro_avg5_pct": 25.36,
+        "family": "subpolar",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 0.18016,
+        "macro_avg5_pct": 23.47,
+        "family": "adamw",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.19003,
+        "macro_avg5_pct": 21.67,
+        "family": "subpolar",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.20497,
+        "macro_avg5_pct": 15.95,
+        "family": "adamw",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.20652,
+        "macro_avg5_pct": 18.06,
+        "family": "lora",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.20991,
+        "macro_avg5_pct": 19.89,
+        "family": "subpolar",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.21292,
+        "macro_avg5_pct": 20.1,
+        "family": "lora",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.22342,
+        "macro_avg5_pct": 18.13,
+        "family": "subpolar",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 0.23223,
+        "macro_avg5_pct": 29.08,
+        "family": "lora",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 0.23295,
+        "macro_avg5_pct": 29.42,
+        "family": "subpolar",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 0.24214,
+        "macro_avg5_pct": 18.08,
+        "family": "lora",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.25217,
+        "macro_avg5_pct": 19.7,
+        "family": "adamw_8bit",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.29229,
+        "macro_avg5_pct": 19.11,
+        "family": "lora",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 0.31145,
+        "macro_avg5_pct": 28.1,
+        "family": "subpolar",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 0.35562,
+        "macro_avg5_pct": 9.28,
+        "family": "apollo",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.37215,
+        "macro_avg5_pct": 13.6,
+        "family": "lora",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.39038,
+        "macro_avg5_pct": 10.22,
+        "family": "adamw",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.56286,
+        "macro_avg5_pct": 8.15,
+        "family": "subpolar",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.60394,
+        "macro_avg5_pct": 6.07,
+        "family": "subpolar",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.806189,
+        "macro_avg5_pct": 7.42,
+        "family": "subpolar",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 0.8637,
+        "macro_avg5_pct": 10.23,
+        "family": "subpolar",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 1.93765,
+        "macro_avg5_pct": 11.99,
+        "family": "subpolar",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 3.050889,
+        "macro_avg5_pct": 9.93,
+        "family": "subpolar",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 3.27025,
+        "macro_avg5_pct": 10.14,
+        "family": "muon",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 4.8231,
+        "macro_avg5_pct": 7.37,
+        "family": "adamw_8bit",
+        "regime": "8b_r1zero"
+      },
+      {
+        "h_term": 4.9151,
+        "macro_avg5_pct": 0.0,
+        "family": "lora",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 6.33135,
+        "macro_avg5_pct": 0.25,
+        "family": "lora",
+        "regime": "4b_sft_to_rl"
+      },
+      {
+        "h_term": 7.2116,
+        "macro_avg5_pct": 13.42,
+        "family": "muon",
+        "regime": "4b_r1zero"
+      },
+      {
+        "h_term": 8.404,
+        "macro_avg5_pct": 0.0,
+        "family": "lora",
+        "regime": "8b_r1zero"
+      }
+    ]
+  }
+}
